@@ -1,20 +1,15 @@
-const header = document.querySelector("header"),
-  hbg = header.querySelector(".hbg"),
+// Menu mobile : ouverture avec le burger, fermeture avec la flèche ou un lien
+const hbg = document.querySelector(".hbg"),
   menu = document.querySelector(".menu"),
-  back = document.querySelector(".back")
+  back = document.querySelector(".back");
 
-hbg.addEventListener("click", () => {
-  if (menu.classList.contains("show")) {
-    menu.classList.remove("show");
-  } else {
-    menu.classList.add("show");
-  }
-});
+function toggleMenu(open) {
+  menu.classList.toggle("show", open);
+  hbg.setAttribute("aria-expanded", open ? "true" : "false");
+}
 
-back.addEventListener("click", () => {
-  if (menu.classList.contains("show")) {
-    menu.classList.remove("show");
-  } else {
-    menu.classList.add("show");
-  }
+hbg.addEventListener("click", () => toggleMenu(!menu.classList.contains("show")));
+back.addEventListener("click", () => toggleMenu(false));
+menu.querySelectorAll("a").forEach((lien) => {
+  lien.addEventListener("click", () => toggleMenu(false));
 });
